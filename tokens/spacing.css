@@ -1,0 +1,27 @@
+/* Mx.Ada — Spacing, radius, shadow tokens */
+:root {
+  /* Spacing scale */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  22px;
+  --sp-6:  28px;
+  --sp-7:  44px;
+  --sp-8:  56px;
+  --sp-9:  80px;
+
+  /* Radius */
+  --r-sm:   6px;   /* chips, inner controls */
+  --r-md:   8px;   /* cards, panels */
+  --r-lg:  10px;   /* code block */
+  --r-xl:  14px;   /* Flex message cards */
+  --r-pill: 999px; /* tags, buttons */
+
+  /* Shadow */
+  --shadow-card: 0 1px 3px rgba(20,30,20,.08);
+  --shadow-flex: 0 6px 16px rgba(20,30,20,.14);
+
+  /* Layout */
+  --measure: 880px; /* document column width */
+}

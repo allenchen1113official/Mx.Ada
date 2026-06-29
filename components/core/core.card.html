@@ -1,0 +1,29 @@
+<!-- @dsCard group="Components" viewport="700x230" subtitle="Button · Badge · Input" name="core" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>body{margin:0;font-family:var(--font-sans);background:var(--paper);padding:20px;color:var(--ink-900)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.btn{cursor:default;font-weight:700;font-size:13px;padding:9px 18px;border-radius:999px;line-height:1}
+.tag{display:inline-block;font-weight:700;font-size:11px;line-height:1.4;border-radius:999px;padding:3px 11px}
+.lab{font-size:11px;color:var(--ink-400);width:60px}</style></head>
+<body>
+<div class="row"><span class="lab">Button</span>
+<span class="btn" style="background:var(--green-600);color:#fff;border:1px solid var(--green-600)">加入庫存</span>
+<span class="btn" style="background:transparent;color:var(--green-600);border:1px solid var(--green-200)">評分</span>
+<span class="btn" style="background:transparent;color:var(--ink-600);border:1px solid transparent">取消</span>
+<span class="btn" style="background:var(--green-600);color:#fff;border:1px solid var(--green-600);font-size:12px;padding:7px 14px">sm</span>
+</div>
+<div class="row"><span class="lab">Badge</span>
+<span class="tag" style="background:var(--green-100);color:var(--green-700);border:1px solid var(--green-200)">利多</span>
+<span class="tag" style="background:#EFEADB;color:var(--ink-600);border:1px solid var(--border-soft)">中性</span>
+<span class="tag" style="background:#FBEEEC;color:var(--warn);border:1px solid #E6C5BE">利空</span>
+<span class="tag" style="background:var(--green-100);color:var(--green-700);border:1px solid var(--green-200)">強勢</span>
+<span class="tag" style="background:var(--gold-100);color:var(--gold-700);border:1px solid var(--gold-300)">gold</span>
+</div>
+<div class="row" style="align-items:flex-start;margin-bottom:0"><span class="lab" style="margin-top:8px">Input</span>
+<label style="display:block"><span style="display:block;font-size:12px;font-weight:700;color:var(--ink-700);margin-bottom:6px">股票代號</span>
+<input value="2330" readonly style="width:150px;font-family:var(--font-sans);font-size:14px;color:var(--ink-900);background:var(--surface-card);border:1px solid var(--green-600);border-radius:6px;padding:10px 13px;outline:none;box-shadow:0 0 0 3px rgba(47,125,84,.15)"></label>
+<label style="display:block"><span style="display:block;font-size:12px;font-weight:700;color:var(--ink-700);margin-bottom:6px">股數</span>
+<input value="abc" readonly style="width:150px;font-family:var(--font-sans);font-size:14px;color:var(--ink-900);background:var(--surface-card);border:1px solid var(--warn);border-radius:6px;padding:10px 13px;outline:none">
+<span style="display:block;font-size:11px;color:var(--warn);margin-top:5px">請輸入正整數</span></label>
+</div>
+</body></html>

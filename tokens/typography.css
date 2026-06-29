@@ -1,0 +1,33 @@
+/* Mx.Ada — Typography tokens
+   Serif display for editorial authority; humanist sans for body; mono for data. */
+:root {
+  --font-serif:  "Noto Serif TC", Georgia, "Songti TC", serif;     /* headings, numerals */
+  --font-sans:   "Noto Sans TC", system-ui, "PingFang TC", sans-serif; /* body, UI */
+  --font-mono:   "JetBrains Mono", ui-monospace, Menlo, monospace; /* code, figures, formulas */
+
+  /* Type scale (px) */
+  --fs-display:  52px;  /* masthead H1 */
+  --fs-h2:       32px;  /* section heads */
+  --fs-h3:       17px;  /* card titles */
+  --fs-lede:     16px;  /* intro paragraphs */
+  --fs-body:     14px;  /* body */
+  --fs-small:    13px;  /* dense card body */
+  --fs-caption:  12px;  /* captions, labels */
+  --fs-micro:    10px;  /* disclaimer, timestamps */
+
+  /* Weights */
+  --fw-light:    300;
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-bold:     700;
+  --fw-black:    900;  /* serif numerals & display only */
+
+  /* Line heights */
+  --lh-tight:    1.06;  /* display */
+  --lh-snug:     1.5;
+  --lh-body:     1.75;  /* reading */
+
+  /* Tracking */
+  --ls-label:    0.16em; /* uppercase eyebrow labels */
+  --ls-tight:   -0.01em; /* large display */
+}

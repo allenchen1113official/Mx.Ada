@@ -1,0 +1,55 @@
+/* Mx.Ada — Color tokens
+   An editorial-finance palette: warm paper grounds, evergreen as the brand
+   anchor, antique-gold as the secondary signal. */
+:root {
+  /* —— Paper / surfaces —— */
+  --paper:            #ECE7DA;  /* app background, warm newsprint */
+  --surface-card:     #FBF9F3;  /* default card */
+  --surface-sunken:   #F6F2E6;  /* quote/callout blocks */
+  --surface-ink:      #1C211B;  /* code / dark panels */
+
+  /* —— Ink / text —— */
+  --ink-900:          #20241C;  /* primary text, hairline rules */
+  --ink-700:          #4A4F44;  /* lede / secondary body */
+  --ink-600:          #565B4E;  /* body in cards */
+  --ink-400:          #857E69;  /* muted captions */
+  --ink-300:          #B0A98E;  /* section numerals, faint labels */
+
+  /* —— Evergreen (primary) —— */
+  --green-900:        #25382B;  /* darkest panels, score header */
+  --green-800:        #34433A;  /* gateway layer */
+  --green-700:        #1E5C3D;  /* strong rating text */
+  --green-600:        #2F7D54;  /* PRIMARY — buttons, accents */
+  --green-300:        #9FCFA8;  /* on-dark accent text */
+  --green-200:        #BBD2C0;  /* tinted borders */
+  --green-100:        #EEF5EE;  /* tinted fill */
+  --green-50:         #F4F8F2;  /* faintest tint */
+
+  /* —— Antique gold (secondary) —— */
+  --gold-700:         #9A742B;  /* intelligence layer, secondary accent */
+  --gold-300:         #E6D6AE;  /* gold border */
+  --gold-100:         #FBF4E8;  /* gold fill */
+  --gold-50:          #FBF4E4;  /* faint gold fill */
+
+  /* —— Borders —— */
+  --border-strong:    #20241C;  /* masthead / footer rules */
+  --border:           #DCD5C2;  /* default card border */
+  --border-soft:      #E0DAC8;  /* chip / inner border */
+  --hairline:         #EFEADB;  /* table dividers */
+
+  /* —— Market semantics (TW convention: 漲=紅, 跌=綠) —— */
+  --up:               #C2392B;  /* price up / 利多→紅漲 */
+  --down:             #1E7A46;  /* price down */
+  --warn:             #B23A2E;  /* risk / 利空 */
+
+  /* —— Semantic aliases —— */
+  --bg-app:           var(--paper);
+  --text-body:        var(--ink-600);
+  --text-lede:        var(--ink-700);
+  --text-strong:      var(--ink-900);
+  --text-muted:       var(--ink-400);
+  --accent:           var(--green-600);
+  --accent-ink:       var(--green-900);
+  --accent-secondary: var(--gold-700);
+  --on-accent:        #EFEFE4;
+}

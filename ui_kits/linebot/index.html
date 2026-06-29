@@ -1,0 +1,159 @@
+<!-- @dsCard group="LINE Bot" viewport="390x844" subtitle="Mx.ada 對話介面 — 報價 / 評分 / 新聞" name="Mx.ada LINE Bot" -->
+<!-- @startingPoint section="LINE Bot" subtitle="Mx.ada chat with Flex cards" viewport="390x844" -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mx.ada · LINE</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:var(--font-sans); background:#8C9AAE; display:flex; justify-content:center; }
+  .phone { width:390px; min-height:844px; background:#8CABD9; display:flex; flex-direction:column; position:relative; }
+
+  /* LINE chat header */
+  .navbar { background:#5C7AA8; color:#fff; padding:14px 14px 12px; display:flex; align-items:center; gap:10px; }
+  .nav-ava { width:34px; height:34px; border-radius:50%; background:var(--green-900); display:flex; align-items:center; justify-content:center; font-family:var(--font-serif); font-weight:700; color:#EFEADD; font-size:17px; }
+  .nav-name { font-weight:700; font-size:16px; }
+  .nav-sub { font-size:11px; opacity:.85; }
+
+  /* chat scroll area */
+  .chat { flex:1; padding:16px 14px 12px; display:flex; flex-direction:column; gap:14px; overflow-y:auto; }
+  .day { align-self:center; background:rgba(0,0,0,.18); color:#fff; font-size:11px; padding:3px 12px; border-radius:999px; }
+
+  .row { display:flex; gap:8px; align-items:flex-end; }
+  .row.me { justify-content:flex-end; }
+  .ava { width:30px; height:30px; border-radius:50%; background:var(--green-900); display:flex; align-items:center; justify-content:center; font-family:var(--font-serif); font-weight:700; color:#EFEADD; font-size:14px; flex-shrink:0; }
+
+  .bubble { max-width:230px; padding:10px 13px; font-size:14px; line-height:1.55; border-radius:16px; }
+  .bot .bubble { background:#fff; color:var(--ink-900); border-top-left-radius:4px; }
+  .me .bubble { background:#9FE15A; color:#16310a; border-top-right-radius:4px; }
+  .time { font-size:9px; color:rgba(255,255,255,.85); align-self:flex-end; margin:0 2px; }
+
+  /* Flex card */
+  .flex { width:248px; border-radius:14px; overflow:hidden; box-shadow:var(--shadow-flex); background:#fff; }
+  .flex-head { padding:12px 15px; color:#EAF5EC; }
+  .flex-head .k { font-size:10px; letter-spacing:.1em; opacity:.85; }
+  .flex-head .t { font-weight:700; font-size:16px; margin-top:2px; }
+  .flex-body { padding:13px 15px; }
+  .disc { font-size:9px; color:var(--ink-300); margin-top:10px; line-height:1.5; }
+  .bar { height:5px; background:#E7E1D0; border-radius:3px; overflow:hidden; }
+  .kv { display:flex; justify-content:space-between; border-bottom:1px solid var(--hairline); padding-bottom:4px; font-size:12px; color:var(--ink-600); }
+  .kv strong { color:var(--ink-900); }
+  .fbtn { flex:1; text-align:center; border:1px solid var(--green-200); color:var(--green-600); border-radius:6px; padding:7px 0; font-size:12px; font-weight:700; cursor:pointer; }
+
+  /* rich menu */
+  .richmenu { background:#3C4A5E; display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid rgba(255,255,255,.1); }
+  .rm { padding:11px 4px 13px; text-align:center; color:#D6DEEA; cursor:pointer; border-right:1px solid rgba(255,255,255,.08); }
+  .rm:last-child { border-right:none; }
+  .rm .ic { font-size:18px; line-height:1; }
+  .rm .lb { font-size:10px; margin-top:5px; }
+  .rm.on { background:#2F7D54; color:#fff; }
+
+  /* composer */
+  .composer { background:#E9EDF2; padding:9px 12px; display:flex; align-items:center; gap:9px; }
+  .composer .field { flex:1; background:#fff; border-radius:999px; padding:8px 14px; font-size:13px; color:var(--ink-400); }
+  .send { width:34px; height:34px; border-radius:50%; background:var(--green-600); color:#fff; display:flex; align-items:center; justify-content:center; font-size:15px; }
+  .reveal { opacity:0; transform:translateY(8px); transition:opacity .4s ease, transform .4s ease; }
+  .reveal.show { opacity:1; transform:none; }
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <div class="navbar">
+    <div class="nav-ava">ƛ</div>
+    <div><div class="nav-name">Mx.ada</div><div class="nav-sub">理財助理 · 線上</div></div>
+  </div>
+
+  <div class="chat" id="chat">
+    <div class="day">今天 08:00</div>
+
+    <!-- daily briefing -->
+    <div class="row bot">
+      <div class="ava">ƛ</div>
+      <div class="bubble" style="max-width:250px">早安 ☀️ 今日快訊：加權指數 23,180（+0.6%），美股道瓊小漲、那斯達克收紅。你的庫存 <b>台積電</b> 有 1 則重點新聞，往下看 👇</div>
+    </div>
+
+    <!-- user query -->
+    <div class="row me"><div class="bubble">2330</div><div class="time">08:12</div></div>
+
+    <!-- quote flex -->
+    <div class="row bot">
+      <div class="ava">ƛ</div>
+      <div class="flex">
+        <div class="flex-head" style="background:var(--green-600)"><div class="k">即時報價 · 台股</div><div class="t">台積電 2330</div></div>
+        <div class="flex-body">
+          <div style="display:flex;align-items:baseline;gap:8px">
+            <span style="font-family:var(--font-serif);font-weight:900;font-size:30px;color:var(--up)">1,085</span>
+            <span style="font-weight:700;font-size:14px;color:var(--up)">▲ 15 (+1.40%)</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:14px">
+            <div class="kv"><span>開</span><strong>1,072</strong></div>
+            <div class="kv"><span>高</span><strong>1,090</strong></div>
+            <div class="kv"><span>低</span><strong>1,068</strong></div>
+            <div class="kv"><span>量</span><strong>38,204</strong></div>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:14px">
+            <div class="fbtn">加入庫存</div>
+            <div class="fbtn" onclick="askScore()">評分</div>
+          </div>
+          <div class="disc">本服務僅供參考，不構成投資建議。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- score request + card -->
+    <div class="row me" id="scoreQ" style="display:none"><div class="bubble">評分 2330</div><div class="time">08:13</div></div>
+
+    <div class="row bot reveal" id="scoreCard" style="display:none">
+      <div class="ava">ƛ</div>
+      <div class="flex">
+        <div class="flex-head" style="background:var(--green-900)"><div class="k">Mx.ada 評分</div><div class="t">台積電 2330</div></div>
+        <div class="flex-body">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="font-family:var(--font-serif);font-weight:900;font-size:44px;line-height:1;color:var(--green-700)">82</div>
+            <div><span style="display:inline-block;background:var(--green-100);border:1px solid var(--green-200);color:var(--green-700);font-weight:700;font-size:12px;border-radius:999px;padding:3px 11px">強勢</span><div style="font-size:11px;color:var(--ink-400);margin-top:4px">/ 100 分</div></div>
+          </div>
+          <div style="margin-top:14px;display:flex;flex-direction:column;gap:7px">
+            <div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-600);margin-bottom:2px"><span>基本面</span><span>78</span></div><div class="bar"><div style="width:78%;height:100%;background:var(--green-600)"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-600);margin-bottom:2px"><span>技術面</span><span>88</span></div><div class="bar"><div style="width:88%;height:100%;background:var(--green-600)"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-600);margin-bottom:2px"><span>動能/籌碼</span><span>80</span></div><div class="bar"><div style="width:80%;height:100%;background:var(--gold-700)"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-600);margin-bottom:2px"><span>新聞情緒</span><span>85</span></div><div class="bar"><div style="width:85%;height:100%;background:var(--gold-700)"></div></div></div>
+          </div>
+          <div style="font-size:11.5px;color:var(--ink-700);line-height:1.6;margin-top:12px;background:var(--surface-sunken);border-radius:6px;padding:9px 11px">均線多頭排列、外資連買，基本面穩健；留意高檔追價風險。</div>
+          <div class="disc">評分為量化模型輸出，非投資建議。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="richmenu">
+    <div class="rm on"><div class="ic">📈</div><div class="lb">報價</div></div>
+    <div class="rm"><div class="ic">📁</div><div class="lb">庫存</div></div>
+    <div class="rm"><div class="ic">⭐</div><div class="lb">評分</div></div>
+    <div class="rm"><div class="ic">📰</div><div class="lb">新聞</div></div>
+    <div class="rm"><div class="ic">⚙️</div><div class="lb">設定</div></div>
+  </div>
+
+  <div class="composer">
+    <div class="field">輸入代號或名稱…</div>
+    <div class="send">➤</div>
+  </div>
+
+</div>
+
+<script>
+  function askScore() {
+    const q = document.getElementById('scoreQ');
+    const c = document.getElementById('scoreCard');
+    q.style.display = 'flex';
+    c.style.display = 'flex';
+    requestAnimationFrame(() => c.classList.add('show'));
+    const chat = document.getElementById('chat');
+    chat.scrollTop = chat.scrollHeight;
+  }
+</script>
+</body>
+</html>
